@@ -146,7 +146,7 @@ export default function NodePanel({ node, pos, menuOpen, onClose, isClosing }) {
             type="button"
             onClick={() => setActiveModal('image')}
             aria-label={`Ampliar foto de ${node.name}`}
-            className="size-14 shrink-0 cursor-zoom-in overflow-hidden rounded-full border border-sky-400/40 hover:border-sky-300"
+            className="panel-image-preview size-14 shrink-0 rounded-full"
           >
             <img src={image} alt="" className="size-full object-cover object-top" />
           </button>
@@ -208,7 +208,7 @@ export default function NodePanel({ node, pos, menuOpen, onClose, isClosing }) {
             type="button"
             onClick={() => setActiveModal('image')}
             aria-label={`Ampliar captura de ${node.name}`}
-            className="block w-full cursor-zoom-in overflow-hidden rounded-lg border border-slate-400/25 bg-black/30 hover:opacity-90"
+            className="panel-image-preview block w-full rounded-lg bg-black/30"
           >
             <img src={image} alt={imageAlt} loading="lazy" className="max-h-[280px] w-full object-contain" />
           </button>

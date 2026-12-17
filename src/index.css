@@ -248,6 +248,19 @@ body {
   background: color-mix(in srgb, var(--panel-accent) 30%, #0c152a);
 }
 
+.panel-image-preview {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--panel-accent) 30%, #27354d);
+  cursor: zoom-in;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.panel-image-preview:is(:hover, :focus-visible) {
+  border-color: var(--panel-accent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--panel-accent) 35%, transparent);
+}
+
 @keyframes panel-close {
   to { opacity: 0; transform: translateY(-8px); }
 }
