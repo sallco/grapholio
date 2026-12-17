@@ -551,7 +551,7 @@ export default function GraphViewer({ ref, onSelectNode, selectedId }) {
         highlightLinksRef.current.has(link) ? '#93c5fd' : '#1e3a8a'
       }
       controlType="orbit"
-      enableNodeDrag={false}
+      enableNodeDrag
       showNavInfo={false}
       onNodeHover={updateHighlight}
       onNodeClick={onSelectNode}
