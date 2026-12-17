@@ -1,11 +1,8 @@
-import { useRef, useEffect, useState, useCallback } from 'react'
+import { useRef, useEffect, useState, useCallback, useImperativeHandle } from 'react'
 import ForceGraph3D from 'react-force-graph-3d'
 import * as THREE from 'three'
 import SpriteText from 'three-spritetext'
 import graphData from '../data.json'
-import NodePanel from './NodePanel'
-import WelcomeCard from './WelcomeCard'
-import SidebarMenu from './SidebarMenu'
 import { createBlackHole } from './BlackHole'
 import { createBlackHoleTON618 } from './BlackHoleTON618'
 import { createNeutronStar } from './NeutronStar'
@@ -22,51 +19,63 @@ const GROUP_PALETTE = {
 
 const NODE_ID_MAP = Object.fromEntries(graphData.nodes.map((n) => [n.id, n]))
 
-export default function GraphViewer() {
+export default function GraphViewer({ ref, onSelectNode, selectedId }) {
   const graphRef = useRef()
   const nodeMeshes = useRef(new Map())
   const haloRings = useRef([])
-  const closePanelTimer = useRef(null)
-  const nodeIconTextures = useRef(new Map())  // nodeId → THREE.Texture
-  const pendingIconSprites = useRef(new Map()) // nodeId → THREE.Sprite
+  const nodeIconTextures = useRef(new Map())
+  const pendingIconSprites = useRef(new Map())
   const highlightLinksRef = useRef(new Set())
   const highlightNodesRef = useRef(new Set())
   const selectedNodeIdRef = useRef(null)
-  const [selectedNode, setSelectedNode] = useState(null)
-  const [closingPanel, setClosingPanel] = useState(false)
-  const [showWelcome, setShowWelcome] = useState(true)
-  const [sidebarOpen, setSidebarOpen] = useState(true)
-
-  const closePanel = useCallback(() => {
-    if (closingPanel) return
-    setClosingPanel(true)
-    closePanelTimer.current = setTimeout(() => {
-      selectedNodeIdRef.current = null
-      setSelectedNode(prev => {
-        const mesh = nodeMeshes.current.get(prev?.id)
-        if (mesh) {
-          mesh.rotation.set(0, 0, 0)
-          const palette = GROUP_PALETTE[NODE_ID_MAP[prev?.id]?.group] ?? GROUP_PALETTE[1]
-          mesh.material.color.set(palette.color)
-        }
-        return null
-      })
-      setClosingPanel(false)
-      closePanelTimer.current = null
-    }, 420)
-  }, [closingPanel])
-  const [panelPos, setPanelPos] = useState({ x: 0, y: 0 })
-  const [dimensions, setDimensions] = useState({
+  const [dimensions, setDimensions] = useState(() => ({
     width: window.innerWidth,
     height: window.innerHeight,
-  })
+  }))
+  const [reducedMotion, setReducedMotion] = useState(
+    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
+
+  useEffect(() => {
+    const previousId = selectedNodeIdRef.current
+    const mesh = nodeMeshes.current.get(previousId)
+    if (mesh && previousId !== selectedId) {
+      mesh.rotation.set(0, 0, 0)
+      mesh.material.color.set(GROUP_PALETTE[NODE_ID_MAP[previousId]?.group]?.color ?? GROUP_PALETTE[1].color)
+    }
+    selectedNodeIdRef.current = selectedId
+  }, [selectedId])
+
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const onChange = (event) => setReducedMotion(event.matches)
+    query.addEventListener('change', onChange)
+    return () => query.removeEventListener('change', onChange)
+  }, [])
+
+  useImperativeHandle(ref, () => ({
+    project(node) {
+      const camera = graphRef.current?.camera()
+      if (!camera) return null
+
+      const point = new THREE.Vector3(node.x ?? 0, node.y ?? 0, node.z ?? 0).project(camera)
+      return {
+        x: ((point.x + 1) / 2) * dimensions.width + 24,
+        y: ((1 - point.y) / 2) * dimensions.height - 240,
+      }
+    },
+  }), [dimensions])
 
   // Preload tech icons
   useEffect(() => {
+    const textures = nodeIconTextures.current
+    const sprites = pendingIconSprites.current
+    let active = true
     graphData.nodes.filter(n => n.icon).forEach(node => {
       const img = new Image()
       img.crossOrigin = 'anonymous'
       img.onload = () => {
+        if (!active) return
         const size = 128
         const canvas = document.createElement('canvas')
         canvas.width = size; canvas.height = size
@@ -78,22 +87,21 @@ export default function GraphViewer() {
         const pad = 18
         ctx.drawImage(img, pad, pad, size - pad * 2, size - pad * 2)
         const texture = new THREE.CanvasTexture(canvas)
-        nodeIconTextures.current.set(node.id, texture)
-        const sprite = pendingIconSprites.current.get(node.id)
+        textures.set(node.id, texture)
+        const sprite = sprites.get(node.id)
         if (sprite) {
           sprite.material.map = texture
           sprite.material.opacity = 1
           sprite.material.needsUpdate = true
-          pendingIconSprites.current.delete(node.id)
+          sprites.delete(node.id)
         }
       }
-      img.onerror = () => {}
-      img.src = node.icon
+      img.src = /^(https?:|data:)/.test(node.icon) ? node.icon : import.meta.env.BASE_URL + node.icon
     })
     return () => {
-      nodeIconTextures.current.forEach(t => t.dispose())
-      nodeIconTextures.current.clear()
-      pendingIconSprites.current.clear()
+      active = false
+      textures.forEach(t => t.dispose())
+      textures.clear()
     }
   }, [])
 
@@ -114,6 +122,7 @@ export default function GraphViewer() {
 
       // Star field — two layers for depth
       const scene = graphRef.current.scene()
+      const stars = []
       const addStars = (count, spread, size, opacity) => {
         const positions = new Float32Array(count * 3)
         for (let i = 0; i < count * 3; i++) {
@@ -128,7 +137,9 @@ export default function GraphViewer() {
           opacity,
           sizeAttenuation: true,
         })
-        scene.add(new THREE.Points(geo, mat))
+        const layer = new THREE.Points(geo, mat)
+        stars.push(layer)
+        scene.add(layer)
       }
 
       addStars(1800, 4000, 1.2, 0.55)  // far — many, small, dim
@@ -143,6 +154,11 @@ export default function GraphViewer() {
       controls.minDistance = 0
       controls.maxDistance = 3000
       controls.screenSpacePanning = true
+      return () => stars.forEach(layer => {
+        scene.remove(layer)
+        layer.geometry.dispose()
+        layer.material.dispose()
+      })
     }
   }, [])
 
@@ -155,7 +171,7 @@ export default function GraphViewer() {
 
   // Halo + ambient effects loop
   useEffect(() => {
-    if (!graphRef.current) return
+    if (!graphRef.current || reducedMotion) return
     const scene = graphRef.current.scene()
 
     const bh1 = createBlackHole(scene, {
@@ -381,7 +397,7 @@ export default function GraphViewer() {
       twinklers.forEach(({ pts, geo, mat }) => { scene.remove(pts); geo.dispose(); mat.dispose() })
       shooters.forEach(({ strands }) => strands.forEach(({ line, geo, mat }) => { scene.remove(line); geo.dispose(); mat.dispose() }))
     }
-  }, [])
+  }, [reducedMotion])
 
   const nodeThreeObject = useCallback((node) => {
     const palette = GROUP_PALETTE[node.group] ?? GROUP_PALETTE[1]
@@ -512,79 +528,30 @@ export default function GraphViewer() {
     []
   )
 
-  const handleNodeSelect = useCallback((nodeInput) => {
-    if (closePanelTimer.current) {
-      clearTimeout(closePanelTimer.current)
-      closePanelTimer.current = null
-      setClosingPanel(false)
-    }
-
-    const internalNode = graphData.nodes.find(n => n.id === nodeInput.id) || nodeInput;
-    selectedNodeIdRef.current = internalNode.id
-    setSelectedNode(internalNode)
-
-    if (graphRef.current) {
-      const camera = graphRef.current.camera()
-      const vec = new THREE.Vector3(internalNode.x ?? 0, internalNode.y ?? 0, internalNode.z ?? 0)
-      vec.project(camera)
-      const sw = dimensions.width
-      const sh = dimensions.height
-      const panelW = 416  // card width + margin
-      const panelH = 480  // approximate max height
-      const margin = 24
-      let x = (vec.x + 1) / 2 * sw + margin
-      let y = -(vec.y - 1) / 2 * sh - panelH / 2
-      // Clamp to viewport
-      x = Math.min(Math.max(x, margin), sw - panelW - margin)
-      y = Math.min(Math.max(y, margin), sh - panelH - margin)
-      setPanelPos({ x, y })
-    }
-  }, [dimensions])
-
   return (
-    <div
-      className="w-full h-screen relative overflow-hidden"
-      onMouseDown={(e) => {
-        if (!selectedNode || closingPanel) return
-        if (!e.target.closest('[data-nodepanel]') && !e.target.closest('[data-sidebarmenu]')) closePanel()
-      }}
-    >
-      <div className="absolute top-8 left-8 bottom-8 w-[380px] flex flex-col gap-6 z-40 pointer-events-none">
-        {showWelcome && <WelcomeCard onDismiss={() => setShowWelcome(false)} />}
-        <SidebarMenu
-          isOpen={sidebarOpen}
-          onToggle={() => setSidebarOpen(!sidebarOpen)}
-          onClose={() => setSidebarOpen(false)}
-          nodes={graphData.nodes}
-          onSelectNode={handleNodeSelect}
-        />
-      </div>
-      
-      <ForceGraph3D
-        ref={graphRef}
-        graphData={graphData}
-        width={dimensions.width}
-        height={dimensions.height}
-        backgroundColor="#0a0f24"
-        nodeLabel=""
-        nodeVal={(node) => node.val}
-        nodeThreeObject={nodeThreeObject}
-        nodeThreeObjectExtend={false}
-        linkColor={linkColor}
-        linkWidth={linkWidth}
-        linkDirectionalParticles={2}
-        linkDirectionalParticleSpeed={0.004}
-        linkDirectionalParticleWidth={1.5}
-        linkDirectionalParticleColor={(link) =>
-          highlightLinksRef.current.has(link) ? '#93c5fd' : '#1e3a8a'
-        }
-        controlType="orbit"
-        enableNodeDrag={false}
-        showNavInfo={false}
-        onNodeHover={updateHighlight}
-        onNodeClick={handleNodeSelect}
-      />
-      <NodePanel key={selectedNode?.id} node={selectedNode} pos={panelPos} isClosing={closingPanel} onClose={closePanel} />
-    </div>
+    <ForceGraph3D
+      ref={graphRef}
+      graphData={graphData}
+      width={dimensions.width}
+      height={dimensions.height}
+      backgroundColor="#0a0f24"
+      nodeLabel=""
+      nodeVal={(node) => node.val}
+      nodeThreeObject={nodeThreeObject}
+      nodeThreeObjectExtend={false}
+      linkColor={linkColor}
+      linkWidth={linkWidth}
+      linkDirectionalParticles={reducedMotion ? 0 : 2}
+      linkDirectionalParticleSpeed={0.004}
+      linkDirectionalParticleWidth={1.5}
+      linkDirectionalParticleColor={(link) =>
+        highlightLinksRef.current.has(link) ? '#93c5fd' : '#1e3a8a'
+      }
+      controlType="orbit"
+      enableNodeDrag={false}
+      showNavInfo={false}
+      onNodeHover={updateHighlight}
+      onNodeClick={onSelectNode}
+    />
   )
 }

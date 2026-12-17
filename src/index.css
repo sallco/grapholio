@@ -1,15 +1,73 @@
 @import "tailwindcss";
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
 body {
   overflow: hidden;
   background: #0a0f24;
   font-family: 'Space Grotesk', system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+.portfolio-sidebar {
+  inset: 24px auto 24px 24px;
+  width: min(360px, calc(100% - 48px));
+}
+
+.portfolio-panel {
+  --panel-width: 520px;
+  --panel-right: calc(100% - var(--panel-width) - 24px);
+  --panel-top: clamp(24px, var(--panel-y), max(24px, calc(100% - 504px)));
+  width: var(--panel-width);
+  left: clamp(min(var(--panel-left), var(--panel-right)), var(--panel-x), var(--panel-right));
+  top: var(--panel-top);
+  max-height: calc(100% - var(--panel-top) - 24px);
+  animation: holo-deploy 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.portfolio-panel[data-closing] {
+  animation: panel-close 0.2s ease forwards;
+}
+
+@keyframes panel-close {
+  to { opacity: 0; transform: translateY(-8px); }
+}
+
+@media (max-width: 899px) {
+  .portfolio-sidebar {
+    inset: 12px auto 12px 12px;
+    width: min(360px, calc(100% - 24px));
+  }
+
+  main[data-panel-open] .portfolio-sidebar {
+    display: none;
+  }
+
+  .portfolio-panel {
+    position: fixed;
+    left: 12px;
+    top: 12px;
+    width: calc(100% - 24px);
+    max-width: var(--panel-width);
+    max-height: calc(100dvh - 24px);
+  }
+}
+
+.portfolio-modal::backdrop {
+  background: rgba(5, 12, 31, 0.8);
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @keyframes scan {
