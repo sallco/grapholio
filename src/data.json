@@ -8,7 +8,13 @@
       "image": "foto-diego.jpeg",
       "desc": "Desarrollador Full-Stack de 23 años, estudiante de Ingeniería en Ciencias de la Computación en la Universidad del Valle de Guatemala. Apasionado por las tecnologías con especial interés en ciencia de datos y desarrollo web. Fuera del código disfruto la música, el cine, los videojuegos y todo lo relacionado con el espacio."
     },
-
+    {
+      "id": "branch_projects",
+      "name": "Proyectos",
+      "group": 2,
+      "val": 16,
+      "desc": "Proyectos de desarrollo full stack, IA aplicada y automatización."
+    },
     {
       "id": "branch_profile",
       "name": "Información Personal",
@@ -22,13 +28,6 @@
       "group": 2,
       "val": 16,
       "desc": "Ecosistema técnico de desarrollo full-stack."
-    },
-    {
-      "id": "branch_projects",
-      "name": "Proyectos Desarrollados",
-      "group": 2,
-      "val": 16,
-      "desc": "Galería de aplicaciones y sistemas interactivos construidos."
     },
 
     {
@@ -99,226 +98,209 @@
     { "id": "tech_python",     "name": "Python",      "group": 4, "val": 7, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg",               "desc": "Análisis de datos, scripting y notebooks Jupyter." },
     { "id": "tech_sql",        "name": "SQL",         "group": 4, "val": 7, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/azuresqldatabase/azuresqldatabase-original.svg", "desc": "DDL/DML, Stored Procedures, vistas y optimización de consultas." },
     { "id": "tech_cpp",        "name": "C++ / CUDA",  "group": 4, "val": 7, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg",         "desc": "Firmware embebido ESP8266 y kernels CUDA para computación paralela en GPU." },
-
     { "id": "tech_react",      "name": "React",       "group": 4, "val": 7, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg",                 "desc": "SPA e interfaces reactivas con hooks y manejo de estado." },
     { "id": "tech_nextjs",     "name": "Next.js",     "group": 4, "val": 7, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg",               "desc": "App Router, SSR/CSR híbrido y despliegue en Vercel." },
     { "id": "tech_express",    "name": "Express / Fastify", "group": 4, "val": 7, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg",       "desc": "APIs REST en Node.js con middleware chains y RBAC." },
     { "id": "tech_vue",        "name": "Vue 3",       "group": 4, "val": 7, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vuejs/vuejs-original.svg",                 "desc": "Composition API, Pinia y vue-router para SPAs." },
     { "id": "tech_tailwind",   "name": "Tailwind CSS","group": 4, "val": 7, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg",    "desc": "Utility-first CSS, v4 con plugin Vite, design tokens." },
-
     { "id": "tech_mariadb",    "name": "MariaDB",     "group": 4, "val": 7, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mariadb/mariadb-original.svg",             "desc": "InnoDB, RBAC a nivel DBMS, Stored Procedures y GRANTs granulares." },
     { "id": "tech_postgres",   "name": "PostgreSQL",  "group": 4, "val": 7, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg",       "desc": "Índices B-tree, integridad declarativa y cargas analíticas con Metabase." },
-
     { "id": "tech_docker",     "name": "Docker",      "group": 4, "val": 7, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg",               "desc": "Contenedores multi-stage, Compose con healthchecks y volúmenes persistentes." },
     { "id": "tech_gh_actions", "name": "GitHub Actions","group": 4,"val": 7, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/githubactions/githubactions-original.svg","desc": "CI/CD pipelines: deploy automático a Azure VM y Vercel en push a main." },
     { "id": "tech_vercel",     "name": "Vercel",      "group": 4, "val": 7, "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vercel/vercel-original.svg",               "desc": "Deploy de Next.js y SPAs con preview automático por rama." },
 
     {
+      "id": "proj_parachute",
+      "name": "Parachute S.A.",
+      "group": 5,
+      "val": 30,
+      "desc": "Sistema multiagente para una empresa de paracaidismo. Recupera respuestas de 120 preguntas frecuentes y comprueba el clima y el cupo antes de registrar una reserva.",
+      "status": "Prototipo académico",
+      "tech": [
+        "Python",
+        "PostgreSQL / pgvector",
+        "MCP",
+        "A2A"
+      ],
+      "featured": true,
+      "links": [
+        {
+          "label": "Repositorio",
+          "url": "https://github.com/sallco/agent-protocols-mcp-a2a",
+          "type": "repository"
+        },
+        {
+          "label": "Video",
+          "url": "https://youtu.be/4zhleIeGruA",
+          "type": "video"
+        }
+      ],
+      "highlights": [
+        "Expuse las herramientas mediante MCP y conecté un cliente remoto mediante A2A. Usé Promptfoo para comparar las arquitecturas de agentes."
+      ]
+    },
+    {
+      "id": "proj_agichat",
+      "name": "AGIChat",
+      "group": 5,
+      "val": 30,
+      "desc": "Asistente integrable en sitios web que recomienda películas y consulta fuentes externas para comparar una adaptación cinematográfica con su libro.",
+      "status": "Proyecto universitario en equipo",
+      "tech": [
+        "FastAPI",
+        "NVIDIA NIM",
+        "MCP",
+        "Redis"
+      ],
+      "featured": true,
+      "contribution": "Implementé la API de chat y el agente. Validé las llamadas a herramientas y usé Redis para aislar sesiones y controlar las cuotas.",
+      "links": [
+        {
+          "label": "Repositorio",
+          "url": "https://github.com/J05U3oAr/Proyecto_1_AIEC",
+          "type": "repository"
+        }
+      ],
+      "image": "projects/agichat.webp",
+      "imageAlt": "Widget de AGIChat comparando una película con el libro en que se basa"
+    },
+    {
       "id": "proj_software",
       "name": "Gestión Parroquial",
       "group": 5,
       "val": 32,
+      "desc": "Plataforma administrativa de la Parroquia San Pedro Nolasco. Centraliza eventos y reservas de espacios, detecta cruces de horario y permite revisar cada solicitud.",
+      "status": "En producción",
+      "tech": [
+        "React",
+        "Express",
+        "MariaDB",
+        "Docker"
+      ],
       "featured": true,
-      "status": "En Desarrollo",
-      "desc": "Plataforma administrativa para la Parroquia San Pedro Nolasco (UVG 2026). Gestiona tareas litúrgicas, reservas de espacios con validación de conflictos, eventos, grupos parroquiales y notificaciones segmentadas. Metodología Scrum con deploy real en Azure VM.",
-      "highlights": [
-        "Refresh de JWT sin race condition: bandera isRefreshing + cola de Promises que drena y reintenta todos los requests en vuelo con el nuevo token",
-        "Validación de conflictos de reserva con álgebra de intervalos en SQL — solo rechaza solapamiento con reservas Confirmadas",
-        "RBAC con herencia: ROLE_HIERARCHY codifica qué roles hereda cada uno, evitando duplicar lógica en cada endpoint",
-        "Transacciones atómicas reserva+evento: getConnection + beginTransaction/commit/rollback para consistencia multi-tabla",
-        "Arquitectura Feature Modules: pages/ orquestan módulos/ que encapsulan componentes por dominio de negocio"
-      ],
-      "learnings": [
-        "Autenticación stateless con doble JWT — access token (15 min) + refresh token HttpOnly cookie (15 días)",
-        "Interceptor Pattern en Axios para renovación automática de sesión transparente al usuario",
-        "RBAC con jerarquía de roles en TypeScript estricto — middlewares declarativos y legibles",
-        "Orquestación Docker Compose con healthchecks, volúmenes persistentes y dependencias entre servicios",
-        "Pipeline CI/CD con GitHub Actions hacia Azure VM vía SSH en push a main"
-      ],
-      "tech": ["TypeScript", "React 18", "Express 4", "MariaDB", "Docker", "JWT", "Axios", "GitHub Actions"],
-      "github": "https://github.com/hmndzzl/Software_Proyecto.git",
-      "demo": "http://158.23.60.1/",
-      "image": "projects/software-proyecto.png"
-    },
-    {
-      "id": "proj_qash",
-      "name": "QASH — Billetera Digital",
-      "group": 5,
-      "val": 32,
-      "featured": true,
-      "status": "Completado",
-      "desc": "Plataforma fintech de inclusión financiera para el mercado informal de Guatemala, construida en hackathon. Vendedores cobran con QR, compradores pagan desde su wallet, admin supervisa métricas. Pago de saldo con Stripe. Tres roles: seller, buyer, admin.",
-      "highlights": [
-        "Normalización defensiva de QR: pipeline de hasta 3 pasadas decode + regex UUID + parseo URL — desacopla al cliente del formato exacto del backend o escáner",
-        "Refresh token con rotación completa: cada uso invalida el token anterior, protegiendo contra replay attacks sin necesidad de blacklist",
-        "Confirmación Stripe por polling server-side: consulta paymentIntents.retrieve con guard de idempotencia para evitar doble acreditación",
-        "Transferencia saldo con $inc atómico por documento en MongoDB — validación de saldo antes de iniciar, limitación documentada",
-        "Hidratación SSR/CSR sin mismatch: patrón mounted state para valores sensibles al tiempo en Next.js App Router"
-      ],
-      "learnings": [
-        "Stores reactivos con Zustand: mapeo entre modelos de API y modelos de dominio, persistencia en localStorage",
-        "Validación tipo-safe con Zod + React Hook Form: schemas reutilizables con manejo de errores a nivel de campo",
-        "Integración Stripe Payments API: PaymentIntent, Customer lazy, confirmación server-side sin webhooks",
-        "Modelado MongoDB con Mongoose: hooks pre-save para bcrypt, select:false en campos sensibles, populate",
-        "RBAC con middleware chain en Express: auth → requireRole → controller, composición declarativa"
-      ],
-      "tech": ["Next.js 16", "React 19", "TypeScript", "Zustand", "Zod", "Express 5", "MongoDB", "Mongoose", "Stripe", "shadcn/ui", "Recharts"],
+      "contribution": "Trabajé en la aprobación, el rechazo y la reapertura de reservas. Coordiné la entrega del equipo como Scrum Master.",
       "links": [
-        { "label": "Frontend (GitHub)", "url": "https://github.com/hackathon-cursor/hackaton-frontend.git" },
-        { "label": "Backend (GitHub)", "url": "https://github.com/hackathon-cursor/hackathon-backend.git" }
+        {
+          "label": "Sitio en producción",
+          "url": "https://parroquiasanpedronolasco.org.gt/",
+          "type": "website"
+        },
+        {
+          "label": "Repositorio",
+          "url": "https://github.com/hmndzzl/Software_Proyecto",
+          "type": "repository"
+        }
       ],
-      "image": "projects/qash.png"
-    },
-    {
-      "id": "proj_calculator",
-      "name": "Calculator — React TS",
-      "group": 5,
-      "val": 5,
-      "status": "Completado",
-      "desc": "Calculadora con estética de terminal construida en React 19 + TypeScript. Lógica centralizada en Custom Hook useCalculator como autómata de estados finitos. Componentes puramente presentacionales con restricciones de diseño estrictas: < 20 líneas por componente, 9 caracteres en display, Standard Style sin semicolons.",
-      "highlights": [
-        "Custom Hook como autómata: shouldResetDisplay + operator/previousValue definen transiciones limpias entre entrada, operador pendiente, ejecución y resultado",
-        "formatResult() con toPrecision(9) + parseFloat().toString() — ajuste exacto a 9 caracteres eliminando ceros finales sin truncar significancia",
-        "Encadenamiento de operadores izquierda-a-derecha deliberado y verificado por test: applyOperator() evalúa expresión acumulada antes de registrar el nuevo operador"
-      ],
-      "learnings": [
-        "Patrón Headless Logic: Custom Hook con toda la lógica, componentes < 20 líneas completamente stateless",
-        "Testing unitario de hooks con renderHook + act — cobertura de overflow, ERROR state, encadenamiento y casos borde",
-        "Documentación de componentes con Storybook 10: Stories para Button, Display y Calculator",
-        "Atomic Design con restricciones de tamaño forzadas por la cátedra"
-      ],
-      "tech": ["React 19", "TypeScript", "Vitest", "Storybook", "Bun", "Vite", "Vercel"],
-      "github": "https://github.com/sallco/lab7-calculator",
-      "demo": "https://calculator-7i9t7n7tf-salco-s-projects.vercel.app",
-      "image": "projects/calculator.png"
-    },
-    {
-      "id": "proj_snake",
-      "name": "Snake — React Game",
-      "group": 5,
-      "val": 6,
-      "status": "Completado",
-      "desc": "Juego Snake clásico como SPA en React 19 + Vite. Laboratorio 6 del curso de Desarrollo Web (UVG). Game loop con setInterval, input buffering con cola FIFO, máquina de estados explícita y highscore persistido en localStorage.",
-      "highlights": [
-        "Patrón ref-mirror: useRef paralelo a cada useState para que moveSnake() lea valores actuales dentro del closure obsoleto del setInterval",
-        "Input buffering con dirQueue FIFO (máx. 2): desacopla tasa de input del tick — keypress dispara movimiento inmediato + reinicio de intervalo para latencia cero",
-        "generateFood con do-while hasta celda libre — funciona correctamente cuando la serpiente ocupa casi todo el tablero"
-      ],
-      "learnings": [
-        "Game loop en navegador: setInterval con limpieza correcta en return de useEffect",
-        "Stale closures en React: solución con refs paralelos sincronizados por useEffect",
-        "Máquina de estados explícita con enum GAME_STATE y transiciones declarativas",
-        "Separación lógica pura (gameUtils.js) del árbol de componentes — funciones sin efectos secundarios"
-      ],
-      "tech": ["React 19", "JavaScript", "Vite", "CSS", "localStorage", "Vercel"],
-      "github": "https://github.com/sallco/lab6-snake",
-      "demo": "https://snake-game-en4wnqbdt-salco-s-projects.vercel.app/",
-      "image": "projects/snake.png"
-    },
-    {
-      "id": "proj_lab_viz",
-      "name": "RetailMax — BI & SQL",
-      "group": 5,
-      "val": 12,
-      "status": "Completado",
-      "desc": "Laboratorio de modelado relacional y visualización de datos sobre dominio retail. PostgreSQL 15 como única fuente de verdad, Metabase como capa BI, todo orquestado con Docker Compose. Sin backend propio — los analistas trabajan directamente sobre el schema.",
-      "highlights": [
-        "Schema 13 tablas con integridad 100% declarativa: CHECK constraints en cada enumeración, sin triggers",
-        "11 índices B-tree explícitos anticipando patrones de JOIN de Metabase — optimización OLAP sobre OLTP",
-        "Seed reproducible automático via /docker-entrypoint-initdb.d — estado inicial idéntico en primer compose up"
-      ],
-      "learnings": [
-        "Estrategia de indexación orientada a cargas analíticas (OLAP-like sobre OLTP)",
-        "Integración Metabase sobre PostgreSQL como capa BI sin código de aplicación",
-        "Entornos reproducibles con Docker Compose, .env y plantillas de configuración"
-      ],
-      "tech": ["PostgreSQL 15", "Metabase", "Docker Compose", "SQL"],
-      "github": "https://github.com/Pxdro-410/Lab-visualizaciones-DB.git",
-      "demo": null,
-      "image": "projects/lab-visualizaciones.png"
-    },
-    {
-      "id": "proj_py2micro",
-      "name": "Axis Motors — IoT & CUDA",
-      "group": 5,
-      "val": 14,
-      "status": "Completado",
-      "desc": "Sistema IoT de carro inteligente con ESP8266 y pipeline de análisis masivamente paralelo en CUDA C++. El firmware gestiona sensores heterogéneos (ultrasónico, micrófono, fotorresistencia, BMP280) y envía telemetría a Google Sheets. Los 5000 registros acumulados se post-procesan con 5 kernels GPU en Tesla T4 vía Google Colab.",
-      "highlights": [
-        "Loop no bloqueante en ESP8266: partición de tiempo con millis() para 5 subsistemas concurrentes sin delay() ni RTOS",
-        "Pipeline CUDA 3-tier: edge (ESP8266) → cloud (Google Sheets) → analytics (Tesla T4) — arquitectura IoT end-to-end completa",
-        "Estimación de temperatura ambiente desde presión barométrica con función __host__ __device__ — ejecuta igual en CPU y kernels GPU",
-        "Reducción atómica en GPU: atomicAdd sobre 5000 elementos en paralelo para estadísticas del HC-SR04 sin race conditions",
-        "Last-valid fallback en medirDistancia() para tolerancia a fallos del sensor ultrasónico"
-      ],
-      "learnings": [
-        "Firmware C++ embebido en ESP8266: I²C, GPIO, UART, WiFi, HTTPS con WiFiClientSecure y Blynk",
-        "Programación CUDA: cudaMalloc/cudaFree/cudaMemcpy, lanzamiento de kernels, cudaDeviceSynchronize",
-        "NVIDIA Thrust para reducciones paralelas con semántica STL sobre GPU",
-        "Heterogeneous computing: CPU para I/O y post-procesamiento, GPU para cómputo intensivo paralelo",
-        "Simulación de circuitos electrónicos con Proteus y diseño de arquitecturas IoT end-to-end"
-      ],
-      "tech": ["C++ (Arduino)", "CUDA C++", "ESP8266", "Python", "NVIDIA Thrust", "Blynk", "Google Sheets", "Proteus"],
-      "github": "https://github.com/sallco/PY2-MICRO",
-      "demo": null,
-      "image": "projects/py2-micro.png"
+      "image": "projects/gestion-parroquial.webp",
+      "imageAlt": "Panel administrativo de la Parroquia San Pedro Nolasco"
     },
     {
       "id": "proj_envio_masivo",
-      "name": "Envío Masivo de Documentos",
+      "name": "Diplomas UVG",
       "group": 5,
       "val": 28,
+      "desc": "Automaticé la emisión de cientos de diplomas PDF a partir de listas de Excel o CSV y plantillas de PowerPoint. La aplicación valida destinatarios y permite reanudar envíos por Outlook, lo que redujo el proceso de horas a minutos.",
+      "status": "Colaborador técnico · UVG",
+      "tech": [
+        "Python",
+        "PyQt6",
+        "PowerPoint",
+        "Outlook"
+      ],
       "featured": true,
-      "status": "Completado",
-      "desc": "UVG necesitaba enviar diplomas personalizados a cientos de participantes sin hacerlo uno por uno. Construí una app de escritorio que toma una plantilla PowerPoint y una lista Excel, genera un PDF individual para cada persona y lo envía por Outlook automáticamente. Se entrega como .exe: el usuario final solo hace doble clic.",
-      "highlights": [
-        "El cliente tenía políticas IT que bloqueaban OAuth y SMTP — la solución fue controlar Outlook directamente desde Python, igual que si un humano estuviera haciendo clic",
-        "PowerPoint fragmenta el texto internamente al editar, lo que rompía los marcadores de reemplazo — reconstruimos cada párrafo completo antes de aplicar los cambios",
-        "Empaquetar la app como .exe requirió resolver manualmente qué archivos internos de Pillow PyInstaller no detectaba por sí solo",
-        "El envío corre en segundo plano con barra de progreso en tiempo real y se puede cancelar sin perder los correos ya enviados"
-      ],
-      "learnings": [
-        "Automatizar aplicaciones de escritorio de Windows (Outlook, PowerPoint) controlándolas como objetos desde código Python",
-        "Diseñar interfaces para usuarios no técnicos: flujo guiado paso a paso, lenguaje claro, sin jerga",
-        "Empaquetar una app Python como ejecutable portable (.exe) y distribuirla sin requerir Python instalado",
-        "Integrar CI/CD con GitHub Actions para compilar y publicar el ejecutable automáticamente en cada versión"
-      ],
-      "tech": ["Python", "PyQt6", "python-pptx", "openpyxl", "Pillow", "pywin32", "PyInstaller", "GitHub Actions"],
-      "github": "https://github.com/sallco/diplomas-microsoft",
-      "demo": null,
-      "image": "projects/envio-masivo.png"
+      "image": "projects/diplomas-uvg.webp",
+      "imageAlt": "Vista previa de un lote de diplomas con datos ficticios"
     },
     {
       "id": "proj_proyecto2_db",
-      "name": "Tienda de Discos",
+      "name": "Music 4 U",
       "group": 5,
       "val": 32,
+      "desc": "Tienda de discos que acepta pedidos de invitados por web y registra ventas de mostrador en el mismo inventario. El personal gestiona el catálogo desde un panel y las transacciones validan existencias antes de confirmar cada venta.",
+      "status": "Proyecto individual",
+      "tech": [
+        "React",
+        "Fastify",
+        "Prisma",
+        "MariaDB",
+        "Docker Compose"
+      ],
       "featured": true,
-      "desc": "Tienda de vinilos, CDs y cassettes con panel admin multirol. Venta online y venta presencial desde el panel de staff, con KPIs en tiempo real y exportación CSV.",
-      "highlights": [
-        "RBAC dual: middleware JWT + 5 usuarios MariaDB con GRANTs por columna — el acceso no-autorizado falla incluso a nivel de driver",
-        "sp_registrar_venta: verifica stock de todos los ítems antes de insertar una sola fila, ROLLBACK garantizado con EXIT HANDLER",
-        "Precio histórico inmutable en DetalleVenta — cambios futuros de precio nunca alteran ventas pasadas",
-        "Dual ORM: mysql2 para Stored Procedures con control total de SQL + Prisma para CRUD tipado en el mismo backend",
-        "Deploy continuo a Azure VM con GitHub Actions — cada push a main actualiza producción automáticamente"
+      "links": [
+        {
+          "label": "Repositorio",
+          "url": "https://github.com/sallco/Music4U-store",
+          "type": "repository"
+        },
+        {
+          "label": "Video",
+          "url": "https://github.com/sallco/Music4U-store#video-demostrativo",
+          "type": "video"
+        }
       ],
-      "learnings": [
-        "Diseño de esquemas relacionales 3FN: 12 tablas, normalización con decisiones documentadas",
-        "RBAC a nivel DBMS: creación de roles MariaDB, GRANTs granulares por tabla y por columna",
-        "Stored Procedures con JSON_TABLE, parámetros IN/OUT, transacciones y manejo de errores con SIGNAL",
-        "Vistas SQL complejas como contrato de datos entre capas de la aplicación",
-        "Containerización multi-stage con Docker y docker-compose (frontend Nginx, backend Node, MariaDB, Adminer)"
+      "image": "projects/music4u.webp",
+      "imageAlt": "Catálogo de la tienda de discos Music 4 U"
+    },
+    {
+      "id": "proj_studypilot",
+      "name": "StudyPilot AI",
+      "group": 5,
+      "val": 18,
+      "desc": "Asistente que reúne tareas, sesiones de estudio y seguimiento del progreso. El plan se puede reorganizar con instrucciones en lenguaje natural.",
+      "status": "Proyecto universitario en equipo",
+      "tech": [
+        "Vue 3",
+        "FastAPI",
+        "API de OpenAI",
+        "PostgreSQL"
       ],
-      "tech": ["Vue 3", "Fastify", "MariaDB", "Prisma", "Docker", "JWT", "Chart.js", "GitHub Actions"],
-      "github": "https://github.com/sallco/Proyecto2-DB",
-      "demo": "http://35.255.29.219:8081/",
-      "image": "projects/proyecto2-db.png"
+      "contribution": "Implementé la edición del plan con IA y la sincronización de los cambios guardados entre el calendario y el panel.",
+      "links": [
+        {
+          "label": "Repositorio",
+          "url": "https://github.com/jsam1904/Proyecto-LLM",
+          "type": "repository"
+        }
+      ]
+    },
+    {
+      "id": "proj_qash",
+      "name": "QASH",
+      "group": 5,
+      "val": 32,
+      "desc": "Billetera digital para ferias y mercados. Los comercios pueden cobrar con QR y los usuarios pueden transferir saldo y recargarlo con Stripe. El equipo desarrolló el prototipo durante el Cursor Hackathon Guatemala.",
+      "status": "Prototipo de hackathon",
+      "tech": [
+        "Next.js",
+        "TypeScript",
+        "MongoDB",
+        "Stripe"
+      ],
+      "links": [
+        {
+          "label": "Frontend",
+          "url": "https://github.com/hackathon-cursor/hackaton-frontend",
+          "type": "repository"
+        },
+        {
+          "label": "Backend",
+          "url": "https://github.com/hackathon-cursor/hackathon-backend",
+          "type": "repository"
+        },
+        {
+          "label": "Evento",
+          "url": "https://cursor.gt/en/recaps/cursor-hackathon-guatemala",
+          "type": "website"
+        }
+      ],
+      "image": "projects/qash.webp",
+      "imageAlt": "Página de presentación de la billetera QASH"
     }
   ],
   "links": [
-    { "source": "root", "target": "branch_profile" },
-    { "source": "root", "target": "branch_tech" },
-    { "source": "root", "target": "branch_projects" },
+    {"source": "root", "target": "branch_projects"},
+    {"source": "root", "target": "branch_profile"},
+    {"source": "root", "target": "branch_tech"},
 
     { "source": "branch_profile", "target": "info_edu" },
     { "source": "branch_profile", "target": "info_age" },
@@ -332,35 +314,29 @@
     { "source": "branch_tech", "target": "cat_frameworks" },
     { "source": "branch_tech", "target": "cat_databases" },
     { "source": "branch_tech", "target": "cat_infra" },
-
     { "source": "cat_languages",  "target": "tech_go" },
     { "source": "cat_languages",  "target": "tech_ts" },
     { "source": "cat_languages",  "target": "tech_js" },
     { "source": "cat_languages",  "target": "tech_python" },
     { "source": "cat_languages",  "target": "tech_sql" },
     { "source": "cat_languages",  "target": "tech_cpp" },
-
     { "source": "cat_frameworks", "target": "tech_react" },
     { "source": "cat_frameworks", "target": "tech_nextjs" },
     { "source": "cat_frameworks", "target": "tech_express" },
     { "source": "cat_frameworks", "target": "tech_vue" },
     { "source": "cat_frameworks", "target": "tech_tailwind" },
-
     { "source": "cat_databases",  "target": "tech_mariadb" },
     { "source": "cat_databases",  "target": "tech_postgres" },
-
     { "source": "cat_infra",      "target": "tech_docker" },
     { "source": "cat_infra",      "target": "tech_gh_actions" },
     { "source": "cat_infra",      "target": "tech_vercel" },
 
-    { "source": "branch_projects", "target": "proj_software" },
-    { "source": "branch_projects", "target": "proj_envio_masivo" },
-
-    { "source": "branch_projects", "target": "proj_calculator" },
-    { "source": "branch_projects", "target": "proj_snake" },
-    { "source": "branch_projects", "target": "proj_lab_viz" },
-    { "source": "branch_projects", "target": "proj_py2micro" },
-    { "source": "branch_projects", "target": "proj_qash" },
-    { "source": "branch_projects", "target": "proj_proyecto2_db" }
+    {"source": "branch_projects", "target": "proj_parachute"},
+    {"source": "branch_projects", "target": "proj_agichat"},
+    {"source": "branch_projects", "target": "proj_software"},
+    {"source": "branch_projects", "target": "proj_envio_masivo"},
+    {"source": "branch_projects", "target": "proj_proyecto2_db"},
+    {"source": "branch_projects", "target": "proj_studypilot"},
+    {"source": "branch_projects", "target": "proj_qash"}
   ]
 }
