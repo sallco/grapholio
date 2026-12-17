@@ -1,109 +1,169 @@
 import { useEffect, useRef } from 'react'
+import graphData from '../data.json'
 
-const GROUP_COLORS = {
-  3: '#34d399',
-  4: '#fb923c',
-  5: '#f472b6',
+const SECTIONS = [
+  { id: 'branch_projects', label: 'Proyectos', color: '#f472b6' },
+  { id: 'branch_profile', label: 'Perfil', color: '#34d399' },
+  { id: 'branch_tech', label: 'Tecnologías', color: '#fb923c' },
+]
+
+const nodesById = new Map(graphData.nodes.map(node => [node.id, node]))
+const childrenById = new Map()
+for (const { source, target } of graphData.links) {
+  const children = childrenById.get(source) ?? []
+  children.push(nodesById.get(target))
+  childrenById.set(source, children)
 }
 
-export default function SidebarMenu({ isOpen, onToggle, onClose, nodes, onSelectNode }) {
-  const menuRef = useRef()
-
-  useEffect(() => {
-    const handler = (e) => {
-      if (!isOpen) return
-      if (menuRef.current?.contains(e.target)) return
-      if (e.target.closest('[data-nodepanel]')) return
-      onClose()
-    }
-    window.addEventListener('mousedown', handler)
-    return () => window.removeEventListener('mousedown', handler)
-  }, [isOpen, onClose])
-
-  const profileNodes = nodes.filter(n => n.group === 3 || n.id === 'root')
-  const projectNodes = nodes.filter(n => n.group === 5)
-  const techNodes = nodes.filter(n => n.group === 4)
-
+function NodeButton({ node, label = node.name, onSelect, selectedId }) {
   return (
-    <div ref={menuRef} data-sidebarmenu className="flex flex-col gap-4 pointer-events-auto w-full flex-1 min-h-0 transition-all duration-300">
-      <button
-        onClick={onToggle}
-        className="shrink-0 flex items-center justify-center gap-3 px-5 py-3.5 rounded-md text-sm font-medium tracking-widest uppercase transition-all duration-200"
-        style={{
-          background: isOpen ? 'rgba(96, 165, 250, 0.15)' : 'rgba(10, 15, 36, 0.85)',
-          border: `1px solid ${isOpen ? 'rgba(96, 165, 250, 0.5)' : 'rgba(96, 165, 250, 0.25)'}`,
-          color: isOpen ? '#e2e8f0' : '#94a3b8',
-          backdropFilter: 'blur(8px)',
-          boxShadow: isOpen ? '0 0 16px rgba(96, 165, 250, 0.2)' : 'none',
-        }}
-      >
-        <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-        Explorar Menú
-      </button>
-
-      {isOpen && (
-        <div
-          className="flex-1 min-h-0 relative rounded-md p-px flex flex-col"
-          style={{
-            background: 'linear-gradient(135deg, #60a5fa80, #60a5fa15, #60a5fa50)',
-            boxShadow: '0 0 15px #60a5fa20',
-            animation: 'holo-deploy 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-          }}
-        >
-          <div className="absolute -top-px -left-px w-3 h-3 border-t-2 border-l-2 rounded-tl-md pointer-events-none" style={{ borderColor: '#60a5fa' }} />
-          <div className="absolute -top-px -right-px w-3 h-3 border-t-2 border-r-2 rounded-tr-md pointer-events-none" style={{ borderColor: '#60a5fa' }} />
-          <div className="absolute -bottom-px -left-px w-3 h-3 border-b-2 border-l-2 rounded-bl-md pointer-events-none" style={{ borderColor: '#60a5fa' }} />
-          <div className="absolute -bottom-px -right-px w-3 h-3 border-b-2 border-r-2 rounded-br-md pointer-events-none" style={{ borderColor: '#60a5fa' }} />
-
-          <div
-            className="flex-1 min-h-0 rounded-md overflow-y-auto px-7 py-7"
-            style={{
-              background: 'rgba(5,12,31,0.88)',
-              backdropFilter: 'blur(16px)',
-              scrollbarWidth: 'thin',
-              scrollbarColor: '#60a5fa40 transparent',
-            }}
-          >
-            <NavSection title="Información Personal" nodes={profileNodes} color={GROUP_COLORS[3]} onSelect={onSelectNode} />
-            <NavSection title="Proyectos" nodes={projectNodes} color={GROUP_COLORS[5]} onSelect={onSelectNode} />
-            <NavSection title="Tecnologías" nodes={techNodes} color={GROUP_COLORS[4]} onSelect={onSelectNode} />
-          </div>
-        </div>
-      )}
-    </div>
+    <button
+      id={`menu-${node.id}`}
+      type="button"
+      aria-current={node.id === selectedId ? 'true' : undefined}
+      className="menu-node-button"
+      onClick={event => onSelect(node, event.currentTarget)}
+    >
+      {label}
+    </button>
   )
 }
 
-function NavSection({ title, nodes, color, onSelect }) {
-  if (!nodes || nodes.length === 0) return null
+function NodeList({ nodes, ...buttonProps }) {
   return (
-    <div className="mb-7 last:mb-0">
-      <h3 className="text-xs font-semibold tracking-[0.2em] uppercase mb-4" style={{ color, opacity: 0.85 }}>
-        {title}
-      </h3>
-      <ul className="space-y-1.5">
-        {nodes.map(node => (
-          <li key={node.id}>
+    <ul className="menu-node-list">
+      {nodes.map(node => (
+        <li key={node.id}><NodeButton node={node} {...buttonProps} /></li>
+      ))}
+    </ul>
+  )
+}
+
+function MenuSection({ section, ...buttonProps }) {
+  const { id, label, color } = section
+  const node = nodesById.get(id)
+  const children = childrenById.get(id) ?? []
+
+  // Use the same relationships as the graph so category and branch cards are reachable here.
+  const groups = id === 'branch_projects'
+    ? [
+        { label: 'Destacados', nodes: children.filter(project => project.featured) },
+        { label: 'Complementarios', nodes: children.filter(project => !project.featured) },
+      ]
+    : id === 'branch_tech'
+      ? children.map(category => ({
+          label: category.name,
+          node: category,
+          nodes: childrenById.get(category.id) ?? [],
+        }))
+      : [{ nodes: [nodesById.get('root'), ...children] }]
+
+  return (
+    <section className="menu-section" aria-labelledby={`menu-${id}`} style={{ '--menu-accent': color }}>
+      <h2 className="menu-section-title">
+        <NodeButton node={node} label={label} {...buttonProps} />
+      </h2>
+      {groups.map(group => (
+        <div key={group.label ?? id} className="menu-subsection">
+          {group.node ? (
+            <h3 className="menu-category">
+              <NodeButton node={group.node} {...buttonProps} />
+            </h3>
+          ) : group.label && <h3 className="menu-group-label">{group.label}</h3>}
+          <NodeList nodes={group.nodes} {...buttonProps} />
+        </div>
+      ))}
+    </section>
+  )
+}
+
+export default function SidebarMenu({ isOpen, onToggle, onClose, toggleRef, selectedId, onSelectNode }) {
+  const scrollRef = useRef(null)
+
+  useEffect(() => {
+    if (!isOpen || selectedId) return
+    const onKey = event => {
+      if (event.key === 'Escape') {
+        onClose()
+        toggleRef.current?.focus()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [isOpen, onClose, selectedId, toggleRef])
+
+  const jumpToSection = id => {
+    const heading = document.getElementById(`menu-${id}`)
+    const scroller = scrollRef.current
+    if (!heading || !scroller) return
+    heading.focus({ preventScroll: true })
+    scroller.scrollTo({
+      top: scroller.scrollTop + heading.getBoundingClientRect().top - scroller.getBoundingClientRect().top - 10,
+      behavior: 'instant',
+    })
+  }
+
+  const scrollListWithKeyboard = event => {
+    if (event.target !== event.currentTarget || event.altKey || event.ctrlKey || event.metaKey) return
+
+    const scroller = event.currentTarget
+    const distance = {
+      ArrowDown: 44,
+      ArrowUp: -44,
+      PageDown: scroller.clientHeight - 24,
+      PageUp: 24 - scroller.clientHeight,
+      Home: -scroller.scrollTop,
+      End: scroller.scrollHeight - scroller.scrollTop,
+    }[event.key]
+    if (typeof distance !== 'number') return
+
+    event.preventDefault()
+    scroller.scrollBy({ top: distance, behavior: 'instant' })
+  }
+
+  return (
+    <div data-sidebarmenu className="portfolio-navigation">
+      <button
+        ref={toggleRef}
+        type="button"
+        aria-expanded={isOpen}
+        aria-controls="portfolio-menu"
+        onClick={onToggle}
+        className="portfolio-menu-toggle"
+      >
+        <svg aria-hidden="true" className="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.75" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        Explorar portafolio
+      </button>
+
+      <nav id="portfolio-menu" aria-label="Menú del portafolio" hidden={!isOpen} className="portfolio-menu">
+        <div className="menu-shortcuts">
+          {SECTIONS.map(section => (
             <button
-              onClick={() => onSelect(node)}
-              className="w-full text-left px-3 py-2.5 rounded text-sm text-slate-300 hover:text-white transition-all block truncate"
-              style={{ borderLeft: `2px solid transparent` }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = `${color}15`
-                e.currentTarget.style.borderLeftColor = color
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = 'transparent'
-                e.currentTarget.style.borderLeftColor = 'transparent'
-              }}
+              key={section.id}
+              type="button"
+              aria-label={`Ir a ${section.label.toLowerCase()}`}
+              style={{ '--menu-accent': section.color }}
+              onClick={() => jumpToSection(section.id)}
             >
-              {node.name}
+              {section.label}
             </button>
-          </li>
-        ))}
-      </ul>
+          ))}
+        </div>
+        <div
+          ref={scrollRef}
+          tabIndex={0}
+          role="region"
+          aria-label="Fichas del portafolio"
+          className="menu-scroll"
+          onKeyDown={scrollListWithKeyboard}
+        >
+          {SECTIONS.map(section => (
+            <MenuSection key={section.id} section={section} onSelect={onSelectNode} selectedId={selectedId} />
+          ))}
+        </div>
+      </nav>
     </div>
   )
 }

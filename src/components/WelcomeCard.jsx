@@ -13,6 +13,7 @@ export default function WelcomeCard({ onDismiss }) {
     const handler = (e) => {
       if (phase !== 'visible') return
       if (cardRef.current?.contains(e.target)) return
+      if (e.target.closest('[data-sidebarmenu]')) return
       setPhase('fading')
       setTimeout(onDismiss, 600)
     }

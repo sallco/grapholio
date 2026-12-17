@@ -1,5 +1,4 @@
 import { Component, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import graphData from './data.json'
 import NodePanel from './components/NodePanel'
 import SidebarMenu from './components/SidebarMenu'
 import WelcomeCard from './components/WelcomeCard'
@@ -95,7 +94,7 @@ export default function App() {
           onToggle={() => setSidebarOpen(open => !open)}
           onClose={closeSidebar}
           toggleRef={menuToggle}
-          nodes={graphData.nodes}
+          selectedId={selectedNode?.id}
           onSelectNode={selectNode}
         />
       </div>
