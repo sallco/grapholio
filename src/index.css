@@ -190,6 +190,64 @@ body {
   animation: panel-close 0.2s ease forwards;
 }
 
+.panel-action {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 5px 12px 5px 6px;
+  border: 1px solid color-mix(in srgb, var(--panel-accent) 36%, #27354d);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--panel-accent) 5%, #0c152a);
+  color: #e2e8f0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.panel-action-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--panel-accent) 13%, transparent);
+  color: var(--panel-accent);
+}
+
+.panel-action[data-primary] {
+  border-color: color-mix(in srgb, var(--panel-accent) 68%, #27354d);
+  background: color-mix(in srgb, var(--panel-accent) 14%, #0c152a);
+  color: #f8fafc;
+}
+
+.panel-action[data-primary]::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 5px;
+  height: 5px;
+  border-top: 1px solid var(--panel-accent);
+  border-right: 1px solid var(--panel-accent);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.panel-action:hover {
+  border-color: var(--panel-accent);
+  background: color-mix(in srgb, var(--panel-accent) 21%, #0c152a);
+}
+
+.panel-action:active {
+  background: color-mix(in srgb, var(--panel-accent) 30%, #0c152a);
+}
+
 @keyframes panel-close {
   to { opacity: 0; transform: translateY(-8px); }
 }

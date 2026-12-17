@@ -31,7 +31,7 @@ function assetUrl(path) {
   return import.meta.env.BASE_URL + path
 }
 
-function LinkButton({ href, onClick, label, type }) {
+function LinkButton({ href, onClick, label, type, primary = false }) {
   const Tag = onClick ? 'button' : 'a'
   const props = onClick ? { type: 'button', onClick } : { href }
   if (href?.startsWith('https://')) {
@@ -42,11 +42,14 @@ function LinkButton({ href, onClick, label, type }) {
   return (
     <Tag
       {...props}
-      className="flex min-h-11 items-center gap-2 rounded border border-slate-400/30 bg-slate-400/5 px-3 py-2 text-sm font-medium text-slate-200 hover:bg-slate-400/15"
+      className="panel-action"
+      data-primary={primary || undefined}
     >
-      <svg aria-hidden="true" className="size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
-        <path d={LINK_PATHS[type] ?? LINK_PATHS.website} />
-      </svg>
+      <span className="panel-action-icon" aria-hidden="true">
+        <svg className="size-4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+          <path d={LINK_PATHS[type] ?? LINK_PATHS.website} />
+        </svg>
+      </span>
       {label}
     </Tag>
   )
@@ -94,9 +97,10 @@ export default function NodePanel({ node, pos, menuOpen, onClose, isClosing }) {
   const showEmailForm = node.id === 'info_contact' && hasEmailForm
   const hideModal = () => setActiveModal(null)
 
-  const renderLink = ({ label, url, type }) => {
+  const renderLink = ({ label, url, type }, index) => {
+    const primary = index === 0 && !showEmailForm
     if (!url.startsWith('https://open.spotify.com/')) {
-      return <LinkButton key={url} href={url} label={label} type={type} />
+      return <LinkButton key={url} href={url} label={label} type={type} primary={primary} />
     }
 
     const spotify = new URL(url)
@@ -106,7 +110,7 @@ export default function NodePanel({ node, pos, menuOpen, onClose, isClosing }) {
         key={url}
         label={label}
         type={type}
-
+        primary={primary}
         onClick={() => setActiveModal({ title: label, embedUrl: spotify.href, originalUrl: url })}
       />
     )
@@ -124,6 +128,7 @@ export default function NodePanel({ node, pos, menuOpen, onClose, isClosing }) {
         '--panel-left': menuOpen && !position ? '400px' : '24px',
         '--panel-x': `${point?.x ?? (menuOpen ? 400 : 24)}px`,
         '--panel-y': `${point?.y ?? 24}px`,
+        '--panel-accent': color,
         background: 'rgba(5,12,31,0.87)',
         backdropFilter: 'blur(16px)',
         borderColor: `${color}70`,
@@ -175,7 +180,7 @@ export default function NodePanel({ node, pos, menuOpen, onClose, isClosing }) {
         {(links.length > 0 || showEmailForm) && (
           <div className="flex flex-wrap gap-2.5">
             {showEmailForm && (
-              <LinkButton label="Formulario de contacto" type="email" onClick={() => setActiveModal('email')} />
+              <LinkButton label="Formulario de contacto" type="email" primary onClick={() => setActiveModal('email')} />
             )}
             {links.map(renderLink)}
           </div>
