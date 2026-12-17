@@ -2,7 +2,7 @@ import { useRef, useEffect, useState, useCallback, useImperativeHandle } from 'r
 import ForceGraph3D from 'react-force-graph-3d'
 import * as THREE from 'three'
 import SpriteText from 'three-spritetext'
-import graphData from '../data.json'
+import portfolioData from '../data.json'
 import { createBlackHole } from './BlackHole'
 import { createBlackHoleTON618 } from './BlackHoleTON618'
 import { createNeutronStar } from './NeutronStar'
@@ -17,6 +17,8 @@ const GROUP_PALETTE = {
   7: { color: '#22d3ee' },
 }
 
+// ForceGraph mutates nodes and links while laying out the scene.
+const graphData = structuredClone(portfolioData)
 const NODE_ID_MAP = Object.fromEntries(graphData.nodes.map((n) => [n.id, n]))
 
 export default function GraphViewer({ ref, onSelectNode, selectedId }) {
@@ -56,9 +58,10 @@ export default function GraphViewer({ ref, onSelectNode, selectedId }) {
   useImperativeHandle(ref, () => ({
     project(node) {
       const camera = graphRef.current?.camera()
-      if (!camera) return null
+      const sceneNode = NODE_ID_MAP[node.id]
+      if (!camera || !sceneNode) return null
 
-      const point = new THREE.Vector3(node.x ?? 0, node.y ?? 0, node.z ?? 0).project(camera)
+      const point = new THREE.Vector3(sceneNode.x ?? 0, sceneNode.y ?? 0, sceneNode.z ?? 0).project(camera)
       return {
         x: ((point.x + 1) / 2) * dimensions.width + 24,
         y: ((1 - point.y) / 2) * dimensions.height - 240,
