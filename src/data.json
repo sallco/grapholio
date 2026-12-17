@@ -131,7 +131,8 @@
       "id": "proj_parachute",
       "name": "Parachute S.A.",
       "group": 5,
-      "val": 30,
+      "val": 72,
+      "rings": 2,
       "desc": "Sistema multiagente para una empresa de paracaidismo. Recupera respuestas de 120 preguntas frecuentes y comprueba el clima y el cupo antes de registrar una reserva.",
       "status": "Prototipo académico",
       "tech": [
@@ -161,7 +162,8 @@
       "id": "proj_agichat",
       "name": "AGIChat",
       "group": 5,
-      "val": 30,
+      "val": 60,
+      "rings": 2,
       "desc": "Asistente integrable en sitios web que recomienda películas y consulta fuentes externas para comparar una adaptación cinematográfica con su libro.",
       "status": "Proyecto universitario en equipo",
       "tech": [
@@ -186,7 +188,8 @@
       "id": "proj_software",
       "name": "Gestión Parroquial",
       "group": 5,
-      "val": 32,
+      "val": 54,
+      "rings": 2,
       "desc": "Plataforma administrativa de la Parroquia San Pedro Nolasco. Centraliza eventos y reservas de espacios, detecta cruces de horario y permite revisar cada solicitud.",
       "status": "En producción",
       "tech": [
@@ -216,7 +219,8 @@
       "id": "proj_envio_masivo",
       "name": "Diplomas UVG",
       "group": 5,
-      "val": 28,
+      "val": 42,
+      "rings": 1,
       "desc": "Automaticé la emisión de cientos de diplomas PDF a partir de listas de Excel o CSV y plantillas de PowerPoint. La aplicación valida destinatarios y permite reanudar envíos por Outlook, lo que redujo el proceso de horas a minutos.",
       "status": "Colaborador técnico · UVG",
       "tech": [
@@ -233,7 +237,8 @@
       "id": "proj_proyecto2_db",
       "name": "Music 4 U",
       "group": 5,
-      "val": 32,
+      "val": 36,
+      "rings": 1,
       "desc": "Tienda de discos que acepta pedidos de invitados por web y registra ventas de mostrador en el mismo inventario. El personal gestiona el catálogo desde un panel y las transacciones validan existencias antes de confirmar cada venta.",
       "status": "Proyecto individual",
       "tech": [
@@ -263,7 +268,7 @@
       "id": "proj_studypilot",
       "name": "StudyPilot AI",
       "group": 5,
-      "val": 18,
+      "val": 22,
       "desc": "Asistente que reúne tareas, sesiones de estudio y seguimiento del progreso. El plan se puede reorganizar con instrucciones en lenguaje natural.",
       "status": "Proyecto universitario en equipo",
       "tech": [
@@ -285,7 +290,7 @@
       "id": "proj_qash",
       "name": "QASH",
       "group": 5,
-      "val": 32,
+      "val": 15,
       "desc": "Billetera digital para ferias y mercados. Los comercios pueden cobrar con QR y los usuarios pueden transferir saldo y recargarlo con Stripe. El equipo desarrolló el prototipo durante el Cursor Hackathon Guatemala.",
       "status": "Prototipo de hackathon",
       "tech": [

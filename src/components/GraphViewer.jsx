@@ -439,17 +439,20 @@ export default function GraphViewer({ ref, onSelectNode, selectedId }) {
       if (!texture) pendingIconSprites.current.set(node.id, iconSprite)
     }
 
-    if (node.featured) {
+    const ringCount = node.rings ?? (node.featured ? 1 : 0)
+    for (let index = 0; index < ringCount; index++) {
+      const innerRadius = radius * (1.55 + index * 0.38)
       const ring = new THREE.Mesh(
-        new THREE.RingGeometry(radius * 1.9, radius * 2.2, 64),
+        new THREE.RingGeometry(innerRadius, innerRadius + radius * 0.2, 64),
         new THREE.MeshBasicMaterial({
           color: palette.color,
           side: THREE.DoubleSide,
           transparent: true,
-          opacity: 0.5,
+          opacity: index === 0 ? 0.55 : 0.35,
         })
       )
       ring.rotation.x = Math.PI * 0.3
+      ring.rotation.y = index * 0.24
       mesh.add(ring)
       haloRings.current.push(ring)
     }
@@ -479,7 +482,7 @@ export default function GraphViewer({ ref, onSelectNode, selectedId }) {
 
       mesh.add(ring1)
       mesh.add(ring2)
-      haloRings.current = [ring1, ring2]
+      haloRings.current.push(ring1, ring2)
     }
 
     return mesh
