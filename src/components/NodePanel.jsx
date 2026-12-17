@@ -20,6 +20,12 @@ const LINK_PATHS = {
   website: 'M14 4h6v6m0-6-9 9m8-1v7H5V5h7',
 }
 
+const hasEmailForm = Boolean(
+  import.meta.env.VITE_EMAILJS_SERVICE_ID &&
+  import.meta.env.VITE_EMAILJS_TEMPLATE_ID &&
+  import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+)
+
 function assetUrl(path) {
   if (!path || /^(https?:|data:)/.test(path)) return path
   return import.meta.env.BASE_URL + path
@@ -85,12 +91,10 @@ export default function NodePanel({ node, pos, menuOpen, onClose, isClosing }) {
   const imageAlt = node.imageAlt ?? node.name
   const point = position ?? pos
   const links = node.links ?? []
+  const showEmailForm = node.id === 'info_contact' && hasEmailForm
   const hideModal = () => setActiveModal(null)
 
   const renderLink = ({ label, url, type }) => {
-    if (url.startsWith('mailto:')) {
-      return <LinkButton key={url} label={label} type="email" onClick={() => setActiveModal('email')} />
-    }
     if (!url.startsWith('https://open.spotify.com/')) {
       return <LinkButton key={url} href={url} label={label} type={type} />
     }
@@ -168,8 +172,11 @@ export default function NodePanel({ node, pos, menuOpen, onClose, isClosing }) {
           </p>
         )}
 
-        {links.length > 0 && (
+        {(links.length > 0 || showEmailForm) && (
           <div className="flex flex-wrap gap-2.5">
+            {showEmailForm && (
+              <LinkButton label="Formulario de contacto" type="email" onClick={() => setActiveModal('email')} />
+            )}
             {links.map(renderLink)}
           </div>
         )}

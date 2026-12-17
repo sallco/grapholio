@@ -29,7 +29,6 @@
       "val": 16,
       "desc": "Lenguajes, frameworks, bases de datos, IA aplicada y despliegue."
     },
-
     {
       "id": "info_edu",
       "name": "Formación universitaria · UVG",
@@ -75,10 +74,23 @@
       "group": 3,
       "val": 32,
       "featured": true,
-      "desc": "¿Tienes un proyecto o una oportunidad en mente? Escríbeme directamente o revisa mi trabajo en GitHub.",
+      "desc": "Ciudad de Guatemala. Para consultas sobre proyectos u oportunidades, puedes escribirme o encontrarme en LinkedIn y GitHub.",
       "links": [
-        { "label": "Enviar email", "url": "mailto:dcalderon918@gmail.com" },
-        { "label": "GitHub", "url": "https://github.com/sallco" }
+        {
+          "label": "Abrir correo",
+          "url": "mailto:dcalderon918@gmail.com",
+          "type": "email"
+        },
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/diego-c-b35751265",
+          "type": "website"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/sallco",
+          "type": "repository"
+        }
       ]
     },
     {
@@ -307,7 +319,6 @@
     {"source": "root", "target": "branch_projects"},
     {"source": "root", "target": "branch_profile"},
     {"source": "root", "target": "branch_tech"},
-
     {"source": "branch_profile", "target": "info_edu"},
     {"source": "branch_profile", "target": "info_intecap"},
     {"source": "branch_profile", "target": "info_merit"},
@@ -315,7 +326,6 @@
     {"source": "branch_profile", "target": "info_open"},
     {"source": "branch_profile", "target": "info_contact"},
     {"source": "branch_profile", "target": "info_spotify"},
-
     {"source": "branch_tech", "target": "cat_languages"},
     {"source": "cat_languages", "target": "tech_python"},
     {"source": "cat_languages", "target": "tech_ts"},
@@ -338,7 +348,6 @@
     {"source": "cat_infra", "target": "tech_gh_actions"},
     {"source": "cat_infra", "target": "tech_gh_pages"},
     {"source": "cat_infra", "target": "tech_vercel"},
-
     {"source": "branch_projects", "target": "proj_parachute"},
     {"source": "branch_projects", "target": "proj_agichat"},
     {"source": "branch_projects", "target": "proj_software"},
