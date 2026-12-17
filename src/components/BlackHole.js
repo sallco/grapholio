@@ -53,7 +53,6 @@ export function createBlackHole(scene, {
   group.rotation.x = tiltX
   group.rotation.z = tiltZ
   group.add(mesh)
-  scene.add(group)
 
   const dummy = new THREE.Object3D()
   const pColor = new THREE.Color()
@@ -137,6 +136,10 @@ export function createBlackHole(scene, {
     material.dispose()
     scene.remove(group)
   }
+
+  // Initialize instance matrices and colors before Three.js compiles the shader.
+  update(Date.now() / 1000)
+  scene.add(group)
 
   return { update, dispose }
 }

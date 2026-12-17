@@ -51,7 +51,6 @@ export function createBlackHoleTON618(scene, {
   group.position.copy(position)
   group.rotation.x = tilt   // tilts disk for 3D perspective (rotation in YZ = viewTilt)
   group.add(mesh)
-  scene.add(group)
 
   const dummy = new THREE.Object3D()
   const pColor = new THREE.Color()
@@ -116,6 +115,10 @@ export function createBlackHoleTON618(scene, {
     material.dispose()
     scene.remove(group)
   }
+
+  // Initialize instance matrices and colors before Three.js compiles the shader.
+  update(Date.now() / 1000)
+  scene.add(group)
 
   return { update, dispose }
 }
