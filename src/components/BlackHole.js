@@ -85,7 +85,6 @@ export function createBlackHole(scene, {
     material.uniforms.uTime.value = t
 
     const infallSpeed = mass * 3.0
-    const luminosity = 1.2
 
     for (let i = 0; i < count; i++) {
       const { idx, baseR, diskThickSeed, jetProb, jetDir, angleOffset } = precomp[i]

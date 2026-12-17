@@ -26,7 +26,6 @@ export default function GraphViewer() {
   const graphRef = useRef()
   const nodeMeshes = useRef(new Map())
   const haloRings = useRef([])
-  const rafRef = useRef(null)
   const closePanelTimer = useRef(null)
   const nodeIconTextures = useRef(new Map())  // nodeId → THREE.Texture
   const pendingIconSprites = useRef(new Map()) // nodeId → THREE.Sprite
@@ -278,13 +277,11 @@ export default function GraphViewer() {
       shooters.push({ strands, start: new THREE.Vector3(sx, sy, sz), dir, perp, trailLen, speed, born: Date.now() })
     }
 
-    let lastT = Date.now()
     let ambientRaf
     let frameCount = 0
 
     const animate = () => {
       const now = Date.now()
-      lastT = now
       frameCount++
 
       if (frameCount % 2 === 0) {
@@ -346,7 +343,7 @@ export default function GraphViewer() {
           opacity = 1
         }
 
-        s.strands.forEach(({ line, geo, mat, offset }) => {
+        s.strands.forEach(({ geo, mat, offset }) => {
           const off = s.perp.clone().multiplyScalar(offset)
           const head = s.start.clone().addScaledVector(s.dir, headD).add(off)
           const tail = s.start.clone().addScaledVector(s.dir, tailD).add(off)

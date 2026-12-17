@@ -67,7 +67,6 @@ export function createNeutronStar(scene, {
   )
 
   // Precompute zone + time-invariant values per particle
-  const diskEndIdx  = Math.floor(count * DISK_END)
   const jetEndIdx   = Math.floor(count * JET_END)
   const coronaTotal = count - jetEndIdx
 
