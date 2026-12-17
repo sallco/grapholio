@@ -306,7 +306,6 @@ export default function NodePanel({ node, pos, onClose, isClosing = false }) {
                   <p className="text-2xl font-semibold text-slate-100 leading-tight mb-1">
                     {node.name}
                   </p>
-                  <p className="text-sm text-slate-400">23 años</p>
                   <p className="text-sm mt-1" style={{ color, opacity: 0.7 }}>Desarrollador Full-Stack</p>
                 </div>
               </div>

@@ -2,11 +2,11 @@
   "nodes": [
     {
       "id": "root",
-      "name": "Diego André Calderón Salazar",
+      "name": "Diego Andre Calderón Salazar",
       "group": 1,
       "val": 1000,
       "image": "foto-diego.jpeg",
-      "desc": "Desarrollador Full-Stack de 23 años, estudiante de Ingeniería en Ciencias de la Computación en la Universidad del Valle de Guatemala. Apasionado por las tecnologías con especial interés en ciencia de datos y desarrollo web. Fuera del código disfruto la música, el cine, los videojuegos y todo lo relacionado con el espacio."
+      "desc": "Estudiante de cuarto año de Ingeniería en Ciencias de la Computación y TI en la UVG, con enfoque en desarrollo full stack, integración de modelos de lenguaje y automatización de procesos."
     },
     {
       "id": "branch_projects",
@@ -32,17 +32,10 @@
 
     {
       "id": "info_edu",
-      "name": "UVG — Ingeniería CC",
+      "name": "Formación universitaria · UVG",
       "group": 3,
       "val": 11,
-      "desc": "Estudiante de Ingeniería en Ciencias de la Computación y Tecnologías de la Información en la Universidad del Valle de Guatemala. Actualmente en tercer año, a la mitad de la carrera."
-    },
-    {
-      "id": "info_age",
-      "name": "23 años",
-      "group": 3,
-      "val": 8,
-      "desc": "Desarrollador activo y apasionado por la tecnología desde los primeros años de carrera."
+      "desc": "Ingeniería en Ciencias de la Computación y TI en la Universidad del Valle de Guatemala. Periodo previsto de 2024 a 2028."
     },
     {
       "id": "info_intecap",
@@ -53,26 +46,28 @@
     },
     {
       "id": "info_merit",
-      "name": "Reconocimientos Académicos",
+      "name": "Reconocimientos académicos",
       "group": 3,
       "val": 11,
-      "desc": "Reconocimiento otorgado por la Universidad del Valle de Guatemala en primer y segundo año por mantener un promedio superior a 95 puntos. Distinción entregada a los estudiantes con el desempeño académico más alto de su año."
+      "desc": "Diplomas de Honor al Mérito Académico de la UVG en 2024, 2025 y 2026 por mantener un promedio anual superior a 95/100.",
+      "highlights": [
+        "Participación con QASH en el Cursor Hackathon Guatemala del 7 de marzo de 2026.",
+        "Primer lugar en Lógica Matemática, Olimpiadas de Ciencias Et’ambal 2017."
+      ]
+    },
+    {
+      "id": "info_languages",
+      "name": "Idiomas",
+      "group": 3,
+      "val": 9,
+      "desc": "Español nativo e inglés C1 (ELASH 2, 165/200)."
     },
     {
       "id": "info_open",
-      "name": "Open to Work",
+      "name": "Disponibilidad profesional",
       "group": 3,
       "val": 12,
-      "desc": "Disponible para oportunidades profesionales — internships, proyectos freelance y posiciones junior en desarrollo web full-stack o ciencia de datos. Comprometido con aprender rápido y aportar desde el primer día."
-    },
-    {
-      "id": "info_spotify",
-      "name": "Spotify",
-      "group": 3,
-      "val": 15,
-      "icon": "https://cdn.simpleicons.org/spotify",
-      "desc": "Mi perfil de Spotify",
-      "profile": "https://open.spotify.com/user/dcalderon918?si=3b25726a3cd348db"
+      "desc": "Disponible para prácticas, colaboraciones y puestos junior en desarrollo full stack, IA aplicada y automatización."
     },
     {
       "id": "info_contact",
@@ -85,6 +80,15 @@
         { "label": "Enviar email", "url": "mailto:dcalderon918@gmail.com" },
         { "label": "GitHub", "url": "https://github.com/sallco" }
       ]
+    },
+    {
+      "id": "info_spotify",
+      "name": "Spotify",
+      "group": 3,
+      "val": 15,
+      "icon": "https://cdn.simpleicons.org/spotify",
+      "desc": "Mi perfil de Spotify",
+      "profile": "https://open.spotify.com/user/dcalderon918?si=3b25726a3cd348db"
     },
 
     { "id": "cat_languages",  "name": "Lenguajes",      "group": 7, "val": 13, "desc": "Lenguajes de programación con los que disfruto trabajar." },
@@ -302,13 +306,13 @@
     {"source": "root", "target": "branch_profile"},
     {"source": "root", "target": "branch_tech"},
 
-    { "source": "branch_profile", "target": "info_edu" },
-    { "source": "branch_profile", "target": "info_age" },
-    { "source": "branch_profile", "target": "info_intecap" },
-    { "source": "branch_profile", "target": "info_merit" },
-    { "source": "branch_profile", "target": "info_open" },
-    { "source": "branch_profile", "target": "info_contact" },
-    { "source": "branch_profile", "target": "info_spotify" },
+    {"source": "branch_profile", "target": "info_edu"},
+    {"source": "branch_profile", "target": "info_intecap"},
+    {"source": "branch_profile", "target": "info_merit"},
+    {"source": "branch_profile", "target": "info_languages"},
+    {"source": "branch_profile", "target": "info_open"},
+    {"source": "branch_profile", "target": "info_contact"},
+    {"source": "branch_profile", "target": "info_spotify"},
 
     { "source": "branch_tech", "target": "cat_languages" },
     { "source": "branch_tech", "target": "cat_frameworks" },

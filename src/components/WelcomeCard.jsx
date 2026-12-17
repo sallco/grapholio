@@ -52,28 +52,18 @@ export default function WelcomeCard({ onDismiss }) {
 
         {/* Inner panel */}
         <div
-          className="rounded-md px-8 py-14"
+          className="rounded-md px-5 py-5 sm:px-7 sm:py-7"
           style={{
             background: 'rgba(5,12,31,0.82)',
             backdropFilter: 'blur(16px)',
             backgroundImage: 'repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(255,255,255,0.015) 3px,rgba(255,255,255,0.015) 4px)',
           }}
         >
-          <p className="text-sm font-medium tracking-[0.28em] uppercase mb-4" style={{ color: '#60a5fa', opacity: 0.55 }}>
-            Portfolio Interactivo
-          </p>
-          <h1 className="text-3xl font-semibold text-slate-100 leading-tight mb-2">
+          <h1 className="text-2xl font-semibold text-slate-100 leading-tight mb-2">
             Diego Calderón
           </h1>
-          <p className="text-base text-slate-400 mb-6">
-            Desarrollador Full-Stack · UVG Guatemala
-          </p>
-          <div className="h-px mb-5" style={{ background: 'linear-gradient(90deg, #60a5fa60, transparent)' }} />
-          <p className="text-base text-slate-300 leading-relaxed mb-10">
-            Este grafo representa mi perfil técnico — proyectos, tecnologías y habilidades como nodos interconectados.
-          </p>
-          <p className="text-sm text-slate-500 tracking-wide">
-            Haz clic en cualquier parte para explorar →
+          <p className="text-sm text-slate-300 leading-relaxed">
+            Desarrollo full stack, IA aplicada y automatización
           </p>
         </div>
       </div>
