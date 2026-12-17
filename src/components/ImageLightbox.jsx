@@ -2,7 +2,7 @@ import ModalOverlay from './ModalOverlay'
 
 export default function ImageLightbox({ onClose, color = '#60a5fa', src, alt }) {
   return (
-    <ModalOverlay label={`Captura de ${alt}`} onClose={onClose}>
+    <ModalOverlay label="Imagen ampliada" onClose={onClose}>
       <div
         className="holo-panel holo-scan relative"
         style={{
@@ -40,8 +40,8 @@ export default function ImageLightbox({ onClose, color = '#60a5fa', src, alt }) 
               type="button"
               onClick={onClose}
               autoFocus
-              aria-label="Cerrar captura"
-              className="absolute top-3 right-3 z-20 flex size-9 items-center justify-center rounded-md text-slate-400 hover:text-slate-100 transition-colors text-base"
+              aria-label="Cerrar imagen ampliada"
+              className="absolute top-3 right-3 z-20 flex size-11 items-center justify-center rounded-md text-slate-400 hover:text-slate-100 transition-colors text-base"
               style={{ border: '1px solid rgba(148,163,184,0.25)', background: 'rgba(5,12,31,0.6)' }}
             >
               ✕

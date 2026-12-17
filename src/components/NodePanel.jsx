@@ -91,7 +91,7 @@ export default function NodePanel({ node, pos, menuOpen, onClose, isClosing }) {
   const image = assetUrl(node.image)
   const isProject = node.group === 5
   const isRoot = node.id === 'root'
-  const imageAlt = node.imageAlt ?? node.name
+  const imageAlt = isRoot ? `Foto de ${node.name}` : node.imageAlt ?? node.name
   const point = position ?? pos
   const links = node.links ?? []
   const showEmailForm = node.id === 'info_contact' && hasEmailForm
@@ -142,7 +142,14 @@ export default function NodePanel({ node, pos, menuOpen, onClose, isClosing }) {
         onLostPointerCapture={() => { drag.current = null }}
       >
         {isRoot && image && (
-          <img src={image} alt="" className="size-14 shrink-0 rounded-full border border-sky-400/40 object-cover object-top" />
+          <button
+            type="button"
+            onClick={() => setActiveModal('image')}
+            aria-label={`Ampliar foto de ${node.name}`}
+            className="size-14 shrink-0 cursor-zoom-in overflow-hidden rounded-full border border-sky-400/40 hover:border-sky-300"
+          >
+            <img src={image} alt="" className="size-full object-cover object-top" />
+          </button>
         )}
         <div className="min-w-0 flex-1">
           <h2 id="node-title" className="text-xl font-semibold leading-tight text-slate-100 sm:text-2xl">
